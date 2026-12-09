@@ -2,6 +2,8 @@ package com.example.grupoK.model;
 
 import java.time.LocalDate;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,8 +24,13 @@ public class Tratamiento {
     private String dosis;
     private String frecuencia;
     private String horario;
+    // @DateTimeFormat permite rellenar las fechas desde un formulario HTML (formato aaaa-mm-dd)
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fechaInicio;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fechaFin;
+
     private int stock;
 
     // JPA necesita un constructor vacío
