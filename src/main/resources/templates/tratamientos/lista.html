@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis tratamientos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header class="cabecera">
+    <h1>Sistema de gestión y seguimiento de medicación</h1>
+    <p>Grupo K</p>
+</header>
+
+<main class="contenedor">
+    <div class="titulo-pagina">
+        <h2>Mis tratamientos</h2>
+        <a class="boton boton-principal" th:href="@{/web/tratamientos/nuevo}">+ Nuevo tratamiento</a>
+    </div>
+
+    <!-- Mensaje después de crear, editar o borrar -->
+    <p class="aviso aviso-ok" th:if="${mensaje}" th:text="${mensaje}">Mensaje</p>
+
+    <p class="vacio" th:if="${#lists.isEmpty(tratamientos)}">No hay tratamientos registrados.</p>
+
+    <table class="tabla" th:unless="${#lists.isEmpty(tratamientos)}">
+        <thead>
+        <tr>
+            <th>Medicamento</th>
+            <th>Dosis</th>
+            <th>Frecuencia</th>
+            <th>Horario</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tratamientos}">
+            <td><strong th:text="${t.medicamento}">Omeprazol</strong></td>
+            <td th:text="${t.dosis}">20 mg</td>
+            <td th:text="${t.frecuencia}">1 vez al dia</td>
+            <td th:text="${t.horario}">08:00</td>
+            <td th:text="${t.fechaInicio != null} ? ${#temporals.format(t.fechaInicio, 'dd/MM/yyyy')} : '-'">01/11/2026</td>
+            <td th:text="${t.fechaFin != null} ? ${#temporals.format(t.fechaFin, 'dd/MM/yyyy')} : '-'">01/12/2026</td>
+            <td>
+                <span th:text="${t.stock}" th:classappend="${t.stock < 10} ? 'stock-bajo'">25</span>
+            </td>
+            <td class="acciones">
+                <a class="boton boton-secundario" th:href="@{/web/tratamientos/{id}/editar(id=${t.id})}">Editar</a>
+                <form th:action="@{/web/tratamientos/{id}/borrar(id=${t.id})}" method="post"
+                      onsubmit="return confirm('¿Seguro que quieres borrar este tratamiento?');">
+                    <button type="submit" class="boton boton-peligro">Borrar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="leyenda">Los tratamientos con <span class="stock-bajo">stock en rojo</span> tienen menos de 10 dosis.</p>
+</main>
+</body>
+</html>

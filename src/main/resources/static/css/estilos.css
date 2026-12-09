@@ -1,0 +1,85 @@
+/* Estilos del frontend. Letra grande y botones amplios para facilitar el uso a personas mayores (NFR2). */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    background: #f3f6f9;
+    color: #1f2933;
+}
+
+.cabecera {
+    background: #2e6da4;
+    color: #ffffff;
+    padding: 18px 32px;
+}
+.cabecera h1 { margin: 0; font-size: 26px; }
+.cabecera p { margin: 4px 0 0; opacity: 0.85; }
+
+.contenedor {
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 24px 32px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.contenedor-estrecho { max-width: 650px; }
+
+.titulo-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+h2 { color: #2e6da4; }
+
+/* Tabla */
+.tabla { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.tabla th, .tabla td { padding: 12px 10px; border-bottom: 1px solid #dde3ea; text-align: left; }
+.tabla th { background: #dce6f1; }
+.tabla tbody tr:hover { background: #f7fafc; }
+.acciones { display: flex; gap: 8px; }
+.acciones form { margin: 0; }
+
+.stock-bajo { color: #c0392b; font-weight: bold; }
+.leyenda, .vacio { color: #52606d; font-size: 16px; }
+
+/* Botones */
+.boton {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+.boton-principal { background: #2e6da4; color: #ffffff; }
+.boton-principal:hover { background: #245a88; }
+.boton-secundario { background: #e4e9ef; color: #1f2933; }
+.boton-secundario:hover { background: #d3dae2; }
+.boton-peligro { background: #c0392b; color: #ffffff; }
+.boton-peligro:hover { background: #a93226; }
+
+/* Avisos */
+.aviso { padding: 12px 16px; border-radius: 8px; }
+.aviso-ok { background: #e3f4e8; color: #1e7b3c; }
+.aviso-error { background: #fbe4e2; color: #a93226; }
+
+/* Formulario */
+.formulario label { display: block; margin-top: 16px; font-weight: bold; }
+.formulario input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    font-size: 18px;
+    border: 1px solid #b8c4d0;
+    border-radius: 6px;
+}
+.fila { display: flex; gap: 16px; }
+.fila > div { flex: 1; }
+.botones { margin-top: 24px; display: flex; gap: 12px; }
